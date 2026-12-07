@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { getApartments } from "../api/apartments";
-import { no, formatKr } from "../i18n/no";
+import { no } from "../i18n/no";
 import type { Apartment } from "../types";
+import ApartmentCard from "../components/ApartmentCard";
+import { useFavorites } from "../favorites/useFavorites";
+import { MAX_FAVORITES } from "../favorites/context";
 
 export default function ApartmentList() {
   const [apartments, setApartments] = useState<Apartment[]>([]);
+  const { favorites, isFavorite, toggleFavorite, message } = useFavorites();
 
   useEffect(() => {
     getApartments().then(setApartments);
@@ -14,19 +17,20 @@ export default function ApartmentList() {
   return (
     <main>
       <h1>{no.list.title}</h1>
+
+      <p>
+        Favoritter: {favorites.length} av {MAX_FAVORITES}
+      </p>
+      {message && <p role="alert">{message}</p>}
+
       <ul>
         {apartments.map((a) => (
           <li key={a.id}>
-            <Link to={`/leilighet/${a.id}`}>
-              <strong>
-                {no.apartment.unit} {a.unitNumber}
-              </strong>{" "}
-              · {a.rooms} {no.apartment.rooms} · {a.floor}. {no.apartment.floor}
-              <div>{formatKr(a.price)}</div>
-              <div>
-                {no.apartment.savings} {formatKr(a.savings)}
-              </div>
-            </Link>
+            <ApartmentCard
+              apartment={a}
+              isFavorite={isFavorite(a.id)}
+              onToggleFavorite={() => toggleFavorite(a.id)}
+            />
           </li>
         ))}
       </ul>
