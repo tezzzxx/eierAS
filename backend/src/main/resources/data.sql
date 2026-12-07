@@ -1,4 +1,4 @@
--- 32 testkjøpere og 1 admin, køplass 1-32
+-- 32 testkjøpere, køplass 1-32
 
 INSERT INTO buyer (bankid_subject, first_name, last_name, queue_position, role) VALUES
 ('test-buyer-1',  'Kari',      'Nordmann',  1,  'BUYER'),
@@ -30,7 +30,6 @@ INSERT INTO buyer (bankid_subject, first_name, last_name, queue_position, role) 
 ('test-buyer-29', 'Selma',     'Gundersen', 29, 'BUYER'),
 ('test-buyer-30', 'Johannes',  'Iversen',   30, 'BUYER'),
 ('test-buyer-31', 'Frida',     'Strand',    31, 'BUYER'),
-('test-buyer-32', 'Oskar',     'Solberg',   32, 'BUYER'),
-('test-admin',    'Admin',   'Admin',     NULL, 'ADMIN')
+('test-buyer-32', 'Oskar',     'Solberg',   32, 'BUYER')
 ON CONFLICT DO NOTHING;
 
