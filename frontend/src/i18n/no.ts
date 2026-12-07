@@ -16,6 +16,11 @@ export const no = {
     monthly: "per måned",
     back: "‹ Tilbake til boligene",
   },
+  favorite: {
+    add: "Legg til favoritt",
+    remove: "Fjern favoritt",
+    max: "Du kan ha maks 3 favoritter",
+  },
   sun: {
     MORNING: "Morgensol",
     ALL_DAY: "Sol hele dagen",
