@@ -1,0 +1,49 @@
+.apartment-card {
+  display: block;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space);
+  margin-bottom: var(--space-s);
+}
+
+.apartment-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.apartment-card__meta {
+  color: var(--color-muted);
+  margin: var(--space-xs) 0;
+  font-size: 0.9rem;
+}
+
+.apartment-card__price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: var(--space-s) 0;
+}
+
+.savings-badge {
+  display: inline-block;
+  background: var(--color-savings);
+  border-radius: var(--radius-small);
+  padding: var(--space-xs) var(--space-s);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.heart-button {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-muted);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.heart-button.is-favorite {
+  color: var(--color-favorite);
+}
