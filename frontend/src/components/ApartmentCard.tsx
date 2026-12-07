@@ -9,9 +9,10 @@ interface Props {
   apartment: Apartment;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  onCompare?: () => void;
 }
 
-export default function ApartmentCard({ apartment, isFavorite, onToggleFavorite }: Props) {
+export default function ApartmentCard({ apartment, isFavorite, onToggleFavorite, onCompare }: Props) {
   const a = apartment;
 
   return (
@@ -31,6 +32,17 @@ export default function ApartmentCard({ apartment, isFavorite, onToggleFavorite 
       <p className="apartment-card__price">{formatKr(a.price)}</p>
 
       <SavingsBadge amount={a.savings} />
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onCompare?.();
+        }}
+      >
+        ⚖ {no.list.compare}
+      </button>
     </Link>
   );
 }
