@@ -20,7 +20,7 @@ const units = [
   "503",
 ];
 
-const apartments: Apartment[] = units.map((unit, i) => {
+export const apartments: Apartment[] = units.map((unit, i) => {
   const floor = Number(unit[0]);
   const rooms = (i % 3) + 2;
   const marketPrice = 4_200_000 + rooms * 900_000 + floor * 150_000;
