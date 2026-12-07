@@ -57,6 +57,12 @@ public class Buyer {
         this.lastName = lastName;
     }
 
+    public static Buyer admin(String bankidSubject, String firstName, String lastName){
+        Buyer admin = new Buyer(bankidSubject, firstName, lastName);
+        admin.role = Role.ADMIN;
+        return admin;
+    }
+
     public void saveFilters(Long maxPrice, Integer minRooms, String floors, Sun sun) {
         this.filterMaxPrice = maxPrice;
         this.filterMinRooms = minRooms;
