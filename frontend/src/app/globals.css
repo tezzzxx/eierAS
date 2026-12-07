@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #5f40ec;
+  --color-dark: #2b2353;
+  --color-dark-2: #312655;
+  --color-badge: #dfdb5f;
+  --color-ink: #111111;
+  --color-lilac: #cdcde6;
+  --color-success: #e6f1e9;
+  --color-bg: #f8f8f8;
+  --color-card: #ffffff;
+  --color-border: #e5e5ea;
+  --color-muted: #6b6b73;
+
+  --radius-card: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink antialiased;
+  }
+
+  /* Synlig fokus for tastaturbrukere på alle interaktive elementer */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-border bg-card;
+  }
+  .btn-primary {
+    @apply flex w-full items-center justify-center gap-2 rounded-card bg-primary px-5 py-4 text-base font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-ink hover:bg-bg;
+  }
+  .badge {
+    @apply inline-block rounded-md bg-badge px-2 py-0.5 text-sm font-semibold text-ink;
+  }
+}
