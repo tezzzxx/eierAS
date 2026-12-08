@@ -9,9 +9,17 @@ interface Props {
   apartment: Apartment;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  onCompare?: () => void;
+  isCompared?: boolean;
 }
 
-export default function ApartmentCard({ apartment, isFavorite, onToggleFavorite }: Props) {
+export default function ApartmentCard({
+  apartment,
+  isFavorite,
+  onToggleFavorite,
+  onCompare,
+  isCompared = false,
+}: Props) {
   const a = apartment;
 
   return (
@@ -24,13 +32,32 @@ export default function ApartmentCard({ apartment, isFavorite, onToggleFavorite 
       </div>
 
       <p className="apartment-card__meta">
-        {a.rooms} {no.apartment.rooms} · {a.areaSqm} m² · {a.floor}. {no.apartment.floor} ·{" "}
-        {no.sun[a.sun]}
+        {a.rooms} {no.apartment.rooms} · {a.areaSqm} m² · {a.floor}.{" "}
+        {no.apartment.floor} · {no.sun[a.sun]}
       </p>
 
       <p className="apartment-card__price">{formatKr(a.price)}</p>
 
-      <SavingsBadge amount={a.savings} />
+      <div className="apartment-card__bottom">
+        <SavingsBadge amount={a.savings} />
+
+        {onCompare && (
+          <button
+            type="button"
+            className={`compare-button ${isCompared ? "is-selected" : ""}`}
+            aria-pressed={isCompared}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onCompare();
+            }}
+          >
+            {isCompared
+              ? `✓ ${no.list.compareSelected}`
+              : `⚖ ${no.list.compare}`}
+          </button>
+        )}
+      </div>
     </Link>
   );
 }
