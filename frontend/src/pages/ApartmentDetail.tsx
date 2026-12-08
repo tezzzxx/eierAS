@@ -135,7 +135,7 @@ export default function ApartmentDetail() {
                 </span>
               );
             }),
-          )}
+          )} 
         </div>
         <p className="detail__building-note">
           Vest til venstre, øst til høyre. Hjørnet mot sør ligger i midten.

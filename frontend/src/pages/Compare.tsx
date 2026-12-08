@@ -28,21 +28,58 @@ type Row = {
 };
 
 const rows: Row[] = [
-  { label: "Din pris", value: (a) => a.price, show: (a) => formatKr(a.price), best: "min" },
-  { label: "Du sparer", value: (a) => a.savings, show: (a) => formatKr(a.savings), best: "max" },
-  { label: "Lavere i måneden*", value: (a) => monthly(a.savings), show: (a) => formatKr(monthly(a.savings)), best: "max" },
-  { label: "Størrelse", value: (a) => a.areaSqm, show: (a) => `${a.areaSqm} m² · ${a.rooms} rom`, best: "max" },
-  { label: "Pris per m²", value: (a) => a.price / a.areaSqm, show: (a) => formatKr(Math.round(a.price / a.areaSqm / 1000) * 1000), best: "min" },
-  { label: "Etasje", value: (a) => a.floor, show: (a) => `${a.floor}. etasje`, best: "max" },
+  {
+    label: "Din pris",
+    value: (a) => a.price,
+    show: (a) => formatKr(a.price),
+    best: "min",
+  },
+  {
+    label: "Du sparer",
+    value: (a) => a.savings,
+    show: (a) => formatKr(a.savings),
+    best: "max",
+  },
+  {
+    label: "Lavere i måneden*",
+    value: (a) => monthly(a.savings),
+    show: (a) => formatKr(monthly(a.savings)),
+    best: "max",
+  },
+  {
+    label: "Størrelse",
+    value: (a) => a.areaSqm,
+    show: (a) => `${a.areaSqm} m² · ${a.rooms} rom`,
+    best: "max",
+  },
+  {
+    label: "Pris per m²",
+    value: (a) => a.price / a.areaSqm,
+    show: (a) => formatKr(Math.round(a.price / a.areaSqm / 1000) * 1000),
+    best: "min",
+  },
+  {
+    label: "Etasje",
+    value: (a) => a.floor,
+    show: (a) => `${a.floor}. etasje`,
+    best: "max",
+  },
 ];
 
-export default function Compare({ apartments, isFavorite, onToggleFavorite, nextHref = "/rangering" }: Props) {
+export default function Compare({
+  apartments,
+  isFavorite,
+  onToggleFavorite,
+  nextHref = "/rangering",
+}: Props) {
   if (apartments.length < 2) {
     return (
       <main className="compare">
-        <Link to="/">‹ Tilbake til boligene</Link>
+        <Link to="/boliger">‹ Tilbake til boligene</Link>
         <h1>Sammenlign</h1>
-        <p className="compare__sub">Legg til minst to favoritter for å sammenligne dem.</p>
+        <p className="compare__sub">
+          Legg til minst to favoritter for å sammenligne dem.
+        </p>
       </main>
     );
   }
@@ -53,7 +90,10 @@ export default function Compare({ apartments, isFavorite, onToggleFavorite, next
     <main className="compare">
       <Link to="/">‹ Tilbake til boligene</Link>
       <h1>Sammenlign {apartments.length} boliger</h1>
-      <p className="compare__sub">✓ viser hvilken som er best på hver linje. Trykk ♡ på den du vil ha med videre.</p>
+      <p className="compare__sub">
+        ✓ viser hvilken som er best på hver linje. Trykk ♡ på den du vil ha med
+        videre.
+      </p>
 
       <div className="compare__grid" style={cols}>
         {apartments.map((a) => (
@@ -62,14 +102,18 @@ export default function Compare({ apartments, isFavorite, onToggleFavorite, next
               {no.apartment.unit} {a.unitNumber}
             </strong>
             <SavingsBadge amount={a.savings} />
-            <HeartButton isFavorite={isFavorite(a.id)} onToggle={() => onToggleFavorite(a.id)} />
+            <HeartButton
+              isFavorite={isFavorite(a.id)}
+              onToggle={() => onToggleFavorite(a.id)}
+            />
           </div>
         ))}
       </div>
 
       {rows.map((row) => {
         const values = apartments.map(row.value);
-        const bestValue = row.best === "max" ? Math.max(...values) : Math.min(...values);
+        const bestValue =
+          row.best === "max" ? Math.max(...values) : Math.min(...values);
         const allSame = values.every((v) => v === values[0]);
         return (
           <section key={row.label} className="compare__row">
@@ -78,7 +122,10 @@ export default function Compare({ apartments, isFavorite, onToggleFavorite, next
               {apartments.map((a, i) => {
                 const isBest = !allSame && values[i] === bestValue;
                 return (
-                  <div key={a.id} className={`compare__cell ${isBest ? "is-best" : ""}`}>
+                  <div
+                    key={a.id}
+                    className={`compare__cell ${isBest ? "is-best" : ""}`}
+                  >
                     {row.show(a)} {isBest && "✓"}
                   </div>
                 );
@@ -100,7 +147,8 @@ export default function Compare({ apartments, isFavorite, onToggleFavorite, next
       </section>
 
       <p className="compare__note">
-        *Ved 5 % rente og 30 års nedbetaling. Hjertet ditt bestemmer, ikke tallene: sol og utsikt kan være viktigere enn pris.
+        *Ved 5 % rente og 30 års nedbetaling. Hjertet ditt bestemmer, ikke
+        tallene: sol og utsikt kan være viktigere enn pris.
       </p>
 
       <Link to={nextHref} className="compare__next">
