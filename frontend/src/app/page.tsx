@@ -10,10 +10,14 @@ const STEG = [
   { tittel: "Bekreft med BankID", tekst: `Send inn rangeringen innen ${PROSJEKT.frist}.` },
 ];
 
-export default async function Home({ searchParams }: PageProps<"/">) {
+type Props = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+export default async function Home(props: Props) {
   const session = await auth();
-  // Auth.js sender feil hit som ?error=<kode>. Koden vises ikke til brukeren.
-  const innloggingFeilet = Boolean((await searchParams).error);
+  const params = await props.searchParams;
+  const innloggingFeilet = params.error !== undefined;
 
   return (
     <main className="pb-28">
@@ -85,7 +89,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </div>
 
       <StickyFooter>
-        {session?.sub ? (
+        {session ? (
           <Link href="/boliger" className="btn-primary">
             Gå til boligene
           </Link>

@@ -17,7 +17,7 @@ export async function Header() {
           </span>
           EIER
         </Link>
-        {session?.sub && (
+        {session && (
           <form action={loggUt}>
             <button type="submit" className="btn-secondary">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

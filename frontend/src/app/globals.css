@@ -23,7 +23,6 @@
     @apply bg-bg text-ink antialiased;
   }
 
-  /* Synlig fokus for tastaturbrukere på alle interaktive elementer */
   :focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;

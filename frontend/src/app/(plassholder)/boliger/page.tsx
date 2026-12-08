@@ -1,10 +1,13 @@
-// PLASSHOLDER: enkel boligliste til resten av gruppen lager den ekte siden.
-import { requireSession } from "@/lib/session";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { PROSJEKT } from "@/lib/prosjekt";
 import { BOLIGER, mill } from "@/plassholder/boliger";
 
 export default async function BoligerPage() {
-  const session = await requireSession();
+  const session = await auth();
+  if (!session) {
+    redirect("/");
+  }
 
   return (
     <main className="pb-28">
@@ -17,7 +20,7 @@ export default async function BoligerPage() {
             ✓
           </span>
           <div>
-            <h2 className="font-bold">Hei{session.navn ? ` ${session.navn}` : ""}!</h2>
+            <h2 className="font-bold">Hei {session.user?.name}!</h2>
             <p>Nå er du logget inn med BankID.</p>
           </div>
         </section>
@@ -29,15 +32,15 @@ export default async function BoligerPage() {
         <p className="text-muted">Se boligene. På neste side velger du 2–3 og setter dem i rekkefølge.</p>
 
         <ul className="mt-5 space-y-3">
-          {BOLIGER.map((b) => (
-            <li key={b.id} className="card p-4">
-              <h2 className="text-lg font-bold">{b.navn}</h2>
+          {BOLIGER.map((bolig) => (
+            <li key={bolig.id} className="card p-4">
+              <h2 className="text-lg font-bold">{bolig.navn}</h2>
               <p className="text-sm text-muted">
-                {b.rom} rom · {b.kvm} m² · {b.etasje}. etasje
+                {bolig.rom} rom · {bolig.kvm} m² · {bolig.etasje}. etasje
               </p>
-              <p className="mt-2 text-lg font-bold">{mill(b.prisMill)}</p>
-              <span className="badge mt-1">Du sparer {mill(b.sparerMill)}</span>
-              <p className="mt-2 text-sm text-muted">Sol: {b.sol}</p>
+              <p className="mt-2 text-lg font-bold">{mill(bolig.prisMill)}</p>
+              <span className="badge mt-1">Du sparer {mill(bolig.sparerMill)}</span>
+              <p className="mt-2 text-sm text-muted">Sol: {bolig.sol}</p>
             </li>
           ))}
         </ul>
