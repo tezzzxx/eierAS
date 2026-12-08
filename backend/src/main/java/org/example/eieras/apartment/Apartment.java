@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.eieras.apartment.enums.ApartmentStatus;
-import org.example.eieras.apartment.enums.SunExposure;
+import org.example.eieras.common.Sun;
 import org.example.eieras.project.Project;
 
 @Entity
@@ -41,7 +41,7 @@ public class Apartment {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private SunExposure sun;
+    private Sun sun;
 
     private String view;
 
