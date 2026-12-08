@@ -41,6 +41,9 @@ public class Buyer {
     @Column(name = "filter_min_rooms")
     private Integer filterMinRooms;
 
+    @Column(name = "filter_floors", length = 50)
+    private String filterFloors;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "filter_sun", length = 10)
     private Sun filterSun;
@@ -66,6 +69,7 @@ public class Buyer {
     public void saveFilters(Long maxPrice, Integer minRooms, String floors, Sun sun) {
         this.filterMaxPrice = maxPrice;
         this.filterMinRooms = minRooms;
+        this.filterFloors = floors;
         this.filterSun = sun;
     }
 

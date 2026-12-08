@@ -2,11 +2,13 @@
 
 INSERT INTO buyer (bankid_subject, first_name, last_name, queue_position, role) VALUES
 ('test-buyer-1',  'Kari',      'Nordmann',  1,  'BUYER'),
+('test-buyer-2',  'Ola',       'Hansen',    2,  'BUYER'),
 ('test-buyer-3',  'Ingrid',    'Johansen',  3,  'BUYER'),
 ('test-buyer-4',  'Lars',      'Olsen',     4,  'BUYER'),
 ('test-buyer-5',  'Sofie',     'Larsen',    5,  'BUYER'),
 ('test-buyer-6',  'Jonas',     'Andersen',  6,  'BUYER'),
-('test-buyer-7',  'Emma',      'Pedersen',  7,  'BUYER'),                                                                                    ('test-buyer-8',  'Henrik',    'Nilsen',    8,  'BUYER'),
+('test-buyer-7',  'Emma',      'Pedersen',  7,  'BUYER'),
+('test-buyer-8',  'Henrik',    'Nilsen',    8,  'BUYER'),('test-buyer-8',  'Henrik',    'Nilsen',    8,  'BUYER'),
 ('test-buyer-9',  'Nora',      'Kristiansen', 9, 'BUYER'),
 ('test-buyer-10', 'Magnus',    'Jensen',    10, 'BUYER'),
 ('test-buyer-11', 'Ida',       'Karlsen',   11, 'BUYER'),
