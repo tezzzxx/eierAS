@@ -22,7 +22,7 @@ public class Apartment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String id;
+    private Long apartmentId;
 
     @Column(nullable = false)
     private long price;
