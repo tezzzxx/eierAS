@@ -25,7 +25,7 @@ export default function Favorites() {
 
       {mine.length === 0 ? (
         <p>
-          Du har ingen favoritter ennå. <Link to="/" className="text-link">Se alle boliger ›</Link>
+          Du har ingen favoritter ennå. <Link to="/boliger" className="text-link">Se alle boliger ›</Link>
         </p>
       ) : (
         <ul className="apartment-grid">

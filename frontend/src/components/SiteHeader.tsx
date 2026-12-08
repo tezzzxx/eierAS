@@ -14,10 +14,9 @@ export default function SiteHeader() {
     favorites.length >= 2 ? `/sammenlign?a=${favorites[0]}&b=${favorites[1]}` : "/sammenlign";
 
   const links = [
-    { to: "/", label: "Alle boliger", end: true },
+    { to: "/boliger", label: "Alle boliger", end: true },
     { to: "/favoritter", label: `Mine favoritter (${favorites.length})` },
     { to: compareHref, label: no.list.compare },
-    { to: "/hvorfor", label: "Hvorfor er det billigere?" },
   ];
 
   const close = () => setOpen(false);

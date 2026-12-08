@@ -88,7 +88,7 @@ export default function Compare({
 
   return (
     <main className="compare">
-      <Link to="/">‹ Tilbake til boligene</Link>
+      <Link to="/boliger">‹ Tilbake til boligene</Link>
       <h1>Sammenlign {apartments.length} boliger</h1>
       <p className="compare__sub">
         ✓ viser hvilken som er best på hver linje. Trykk ♡ på den du vil ha med
