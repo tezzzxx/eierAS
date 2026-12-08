@@ -18,7 +18,7 @@ export default function ApartmentDetail() {
 
   return (
     <main>
-      <Link to="/">{no.apartment.back}</Link>
+      <Link to="/boliger">{no.apartment.back}</Link>
 
       <h1>
         {no.apartment.unit} {a.unitNumber}
