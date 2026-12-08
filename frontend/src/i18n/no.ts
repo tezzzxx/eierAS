@@ -5,6 +5,11 @@ export const no = {
   list: {
     title: "Velg bolig",
     compare: "Sammenlign",
+    compareSelected: "Valgt",
+    compareCount: "av 2 valgt",
+    compareGo: "Sammenlign",
+    compareCancel: "Avbryt",
+    compareMax: "Du kan sammenligne 2 om gangen. Fjern en først.",
   },
   apartment: {
     unit: "Leilighet",
