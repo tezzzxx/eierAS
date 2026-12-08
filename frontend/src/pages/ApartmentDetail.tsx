@@ -54,7 +54,7 @@ export default function ApartmentDetail() {
 
   return (
     <main className="detail">
-      <Link to="/" className="detail__back">
+      <Link to="/boliger" className="detail__back">
         ‹ Alle boliger
       </Link>
 
@@ -85,7 +85,7 @@ export default function ApartmentDetail() {
         </Link>
       </section>
 
-      <section className="detail__card">
+      <section className="detail__card detail__card--sun">
         <h2>Sol</h2>
         <p>
           {no.sun[a.sun]}, ca. kl. {sunFrom}–{sunTo}
@@ -119,7 +119,7 @@ export default function ApartmentDetail() {
         </div>
       </div>
 
-      <section className="detail__card">
+      <section className="detail__card detail__card--building">
         <h2>Plassering i bygget</h2>
         <div className="detail__building">
           {FLOORS.flatMap((f) =>
@@ -154,7 +154,7 @@ export default function ApartmentDetail() {
         aria-pressed={fav}
         onClick={() => toggleFavorite(a.id)}
       >
-        {fav ? `♥ ${no.favorite.remove}` : "Legg til favoritter"}
+        {fav ? `♥ ${no.favorite.remove}` : `♡ ${no.favorite.add}`}
       </button>
     </main>
   );

@@ -51,7 +51,7 @@ export default function ApartmentList() {
         </p>
       )}
 
-      <ul>
+      <ul className="apartment-grid">
         {apartments.map((a) => (
           <li key={a.id}>
             <ApartmentCard
