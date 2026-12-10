@@ -9,13 +9,16 @@ export default function FavoritesProvider({
 }) {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [message, setMessage] = useState("");
+  const [submittedAt, setSubmittedAt] = useState<Date | null>(null);
 
   function isFavorite(id: number) {
     return favorites.includes(id);
   }
 
   function toggleFavorite(id: number) {
-    if (isFavorite(id)) {
+    if (submittedAt) {
+      setMessage(no.submit.locked);
+    } else if (isFavorite(id)) {
       setFavorites(favorites.filter((f) => f !== id));
       setMessage("");
     } else if (favorites.length >= MAX_FAVORITES) {
@@ -26,9 +29,14 @@ export default function FavoritesProvider({
     }
   }
 
+  function submit() {
+    setSubmittedAt(new Date());
+    setMessage("");
+  }
+
   return (
     <FavoritesContext.Provider
-      value={{ favorites, isFavorite, toggleFavorite, message }}
+      value={{ favorites, isFavorite, toggleFavorite, message, submittedAt, submit }}
     >
       {children}
     </FavoritesContext.Provider>

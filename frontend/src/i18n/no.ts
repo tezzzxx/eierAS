@@ -49,6 +49,35 @@ export const no = {
     remove: "Fjern favoritt",
     max: "Du kan ha maks 3 favoritter",
   },
+  submit: {
+    button: "Send inn valgene mine",
+    hint: "Når du har sendt inn, kan du ikke endre valgene.",
+    locked: "Valgene dine er sendt inn og kan ikke endres.",
+    title: "Søknaden din er sendt inn",
+    received: "Vi tok imot søknaden din",
+    choices: "Dine valg",
+    choice: "valg",
+    nextTitle: "Dette skjer nå",
+    nextSteps: [
+      {
+        title: "Vi går gjennom søknadene",
+        text: "Når fristen har gått ut, går vi gjennom alle søknadene i den rekkefølgen de kom inn.",
+      },
+      {
+        title: "Førstemann til mølla",
+        text: "Den som først søkte på en leilighet, får kjøpe den. Har noen sendt inn før deg og valgt samme leilighet, går vi videre til ditt neste valg.",
+      },
+      {
+        title: "Vi følger listen",
+        text: "Vi holder oversikt over hvilke leiligheter som er ledige og hvilke som er solgt, og fortsetter nedover listen til alle har fått svar.",
+      },
+      {
+        title: "Du får svar",
+        text: "Du får beskjed om hvilken leilighet du har fått, eller om ingen av valgene dine var ledige.",
+      },
+    ],
+    nothingMore: "Du trenger ikke gjøre noe mer nå.",
+  },
   sun: {
     MORNING: "Morgensol",
     ALL_DAY: "Sol hele dagen",

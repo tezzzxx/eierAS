@@ -5,6 +5,8 @@ export interface FavoritesState {
   isFavorite: (id: number) => boolean;
   toggleFavorite: (id: number) => void;
   message: string;
+  submittedAt: Date | null;
+  submit: () => void;
 }
 
 export const MAX_FAVORITES = 3;
