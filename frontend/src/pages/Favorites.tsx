@@ -3,18 +3,34 @@ import { Link } from "react-router-dom";
 import { getApartments } from "../api/apartments";
 import type { Apartment } from "../types";
 import ApartmentCard from "../components/ApartmentCard";
+import SubmitReceipt from "../components/SubmitReceipt";
 import { useFavorites } from "../favorites/useFavorites";
 import { MAX_FAVORITES } from "../favorites/context";
+import { no } from "../i18n/no";
+import "./pages.css";
 
 export default function Favorites() {
   const [apartments, setApartments] = useState<Apartment[]>([]);
-  const { favorites, isFavorite, toggleFavorite } = useFavorites();
+  const { favorites, isFavorite, toggleFavorite, submittedAt, submit } = useFavorites();
 
   useEffect(() => {
     getApartments().then(setApartments);
   }, []);
 
   const mine = apartments.filter((a) => favorites.includes(a.id));
+
+  if (submittedAt) {
+    const choices = favorites
+      .map((id) => apartments.find((a) => a.id === id))
+      .filter((a) => a !== undefined);
+
+    return (
+      <main>
+        <h1>Mine favoritter</h1>
+        <SubmitReceipt submittedAt={submittedAt} choices={choices} />
+      </main>
+    );
+  }
 
   return (
     <main>
@@ -47,6 +63,15 @@ export default function Favorites() {
             Sammenlign {favorites.length === 2 ? "dem" : "de to første"} ›
           </Link>
         </p>
+      )}
+
+      {favorites.length > 0 && (
+        <div className="submit-box">
+          <button type="button" className="submit-button" onClick={submit}>
+            {no.submit.button}
+          </button>
+          <p>{no.submit.hint}</p>
+        </div>
       )}
     </main>
   );
